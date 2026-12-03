@@ -155,7 +155,6 @@ int main(void) {
 					exit(EXIT_SUCCESS);
 				}
 
-				printf("STDIN: %s", stdin_buffer);
 				fprintf(stderr, "Unrecognized command: \"%s\"\n", stdin_buffer);
 				continue;
 			}
