@@ -61,7 +61,7 @@ static struct Map_Node *make_random_map_node(struct Map_Node_Pool *map_node_pool
 int main(void) {
 	struct Map_Node_Pool map_node_pool = { 0 };
 	struct Map_Node *current_map_node = nil;
-	byte *stdin_buffer = mmap(nil, STDIN_BUFFER_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	char *stdin_buffer = mmap(nil, STDIN_BUFFER_SIZE, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 
 	srand(time(nil));
 	map_node_pool_init(&map_node_pool, 8 /*How many allocatable nodes */);
@@ -108,7 +108,7 @@ int main(void) {
 			bytes_written = read(STDIN_FILENO, stdin_buffer, STDIN_BUFFER_SIZE) - 1;
 			stdin_buffer[bytes_written] = '\0';
 
-			value_parse_success = parse_i64((char const *)stdin_buffer, &value);
+			value_parse_success = parse_i64(stdin_buffer, &value);
 			if (value_parse_success) {
 				if (value >= 1 && value <= i) { /* Picked valid path */
 					/*
@@ -144,10 +144,10 @@ int main(void) {
 			}
 			else {
 				/* Check if exit command or print unrecognized command error */
-				if (strcmp((char*)stdin_buffer, "exit") == 0 ||
-						strcmp((char*)stdin_buffer, "e") == 0 ||
-						strcmp((char*)stdin_buffer, "quit") == 0 ||
-						strcmp((char*)stdin_buffer, "q") == 0)
+				if (strcmp(stdin_buffer, "exit") == 0 ||
+						strcmp(stdin_buffer, "e") == 0 ||
+						strcmp(stdin_buffer, "quit") == 0 ||
+						strcmp(stdin_buffer, "q") == 0)
 				{
 					printf("Quitting game...\n");
 					exit(EXIT_SUCCESS);
