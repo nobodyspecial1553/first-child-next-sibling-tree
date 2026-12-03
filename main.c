@@ -150,8 +150,6 @@ int main(void) {
 						strcmp((char*)stdin_buffer, "q") == 0)
 				{
 					printf("Quitting game...\n");
-					fflush(stderr);
-					fflush(stdout);
 					exit(EXIT_SUCCESS);
 				}
 
