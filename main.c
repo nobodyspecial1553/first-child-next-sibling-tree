@@ -34,7 +34,7 @@ static bool parse_i64(char const *string, i64 *out_value) {
 	return true;
 }
 
-char *events[] = {
+static char *events[] = {
 	"A dark, forboding forest lies ahead.",
 	"A city-state manned by guards in gold lies ahead.",
 	"A desert of rolling, sandy hills lies ahead.",
