@@ -106,7 +106,6 @@ int main(void) {
 			printf("Select (1-%lld) to choose a path, or type 'exit/e/quit/q' to quit: ", i);
 			fflush(stdout);
 			bytes_written = read(STDIN_FILENO, stdin_buffer, STDIN_BUFFER_SIZE) - 1;
-			bytes_written = bytes_written == STDIN_BUFFER_SIZE ? STDIN_BUFFER_SIZE - 1 : bytes_written;
 			stdin_buffer[bytes_written] = '\0';
 
 			value_parse_success = parse_i64((char const *)stdin_buffer, &value);
